@@ -1,0 +1,1012 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  10pt,
+  a4paper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=20mm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Effective Enumeration, Prime-Power Periods, and Exact Quasipolynomial Onsets for Restricted Rectangle Partitions},
+  pdfauthor={Ryutaro Yonezu},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Effective Enumeration, Prime-Power Periods, and Exact
+Quasipolynomial Onsets for Restricted Rectangle Partitions}
+\author{Ryutaro Yonezu}
+\date{Research No.94 \textbar{} Version 1.0 \textbar{} 2026-12-04
+\textbar{} Preprint \textbar{} AI-assisted research}
+
+\begin{document}
+\maketitle
+
+\section{Abstract}\label{abstract}
+
+We count multiplicity vectors of rotatable integer bars that tile a
+fixed-height rectangle, rather than arrangements. A finite
+profile/residue graph gives an explicit terminating minimal-basis
+search, and exact orthant enumeration yields a rational generating
+function and its minimum eventual quasiperiod and onset. We derive a
+height-sensitive denominator and determine prime-power contributions
+outside the prime divisors of the height. For height two we derive
+coordinate caps, structural decompositions, an exact saturated
+contribution to the numerator, linear size bounds for minimal bases, and
+an infinite family refuting a bounded-radius local-witness approach. We
+report computer-assisted exact periods and onsets for maximum length 4
+through 20. The universal height-two onset formula and the complete
+arbitrary-height minimum-period formula remain open in this work. The
+mathematical claims underwent independent AI-based review; this is not
+human peer review or a mechanized proof. Novelty is inconclusive and
+references are partial.
+
+\section{Reading conventions and claim
+boundary}\label{reading-conventions-and-claim-boundary}
+
+Notation is inherited across sections; \texttt{width(c)=sum(j*c\_j)/h}.
+The fixed denominator at height two is
+\texttt{(1-x)\^{}2\ product\_\{j=3\}\^{}k(1-x\^{}j)}, not
+\texttt{product\_\{j=1\}\^{}k(1-x\^{}j)}. Ten mathematical claims were
+rated PASS by an independent AI-based audit (v0.34); a subsequent
+AI-based delta audit (v0.39) found no mathematical FAIL and identified
+one sharpness wording correction for k=3, incorporated in §3. Both
+overall judgments were CONDITIONAL PASS. The final editorial correction
+and release packaging have been checked by the author-side process, not
+subjected to a further independent audit. Standard rational-function
+facts, prior zero-sum results, and the two-length elementary formula are
+not claimed as novel. No proof of either main conjecture is claimed.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{1. Definitions, effective finite bases, rationality and exact
+period/onset}\label{definitions-effective-finite-bases-rationality-and-exact-periodonset}
+
+For fixed positive integers h,k, let f(h,k;n) be the number of
+multiplicity vectors of rotatable integer bars 1×j,
+1\textless=j\textless=k, that tile the integer grid h×n, counting
+vectors rather than arrangements. Include the empty tiling n=0. Define
+d\_j=h/j if j divides h, and d\_j=h otherwise. A slab made of d\_j equal
+bars extends any tiling by w\_j=j*d\_j/h columns: w\_j=1 if j divides h,
+otherwise j. All feasible vectors in one residue class modulo the d\_j
+are upward closed under these increments.
+
+\section{Effective finite basis
+theorem}\label{effective-finite-basis-theorem}
+
+Sweep columns from left to right. The profile p of h rows records
+occupied prefix lengths measured from the first incomplete column, with
+min(p)=0 and 0\textless=p\_i\textless=k. At the first zero row put a
+horizontal bar of length j, setting its entry to j, or a vertical bar of
+length j on consecutive zero rows beginning there, setting their entries
+to 1. Subtract the minimum entry from all entries after every placement.
+A path from the zero profile to the zero profile gives precisely a
+tiling of width sum(j*c\_j)/h where c labels the edge-count vector.
+Conversely scan any tiling in column-major first-empty-cell order; each
+placement follows one of these transitions. The representation has no
+holes in any occupied row prefix, and arbitrary path placement extends
+the prefix without overlap. No width bound is needed in this graph.
+
+Augment the profile by the multiplicity residues modulo d\_j. There are
+at most S=((k+1)\^{}h-k\^{}h)*prod(d\_j) states. If an accepting path
+repeats an augmented state, deleting the intervening nonempty closed
+subwalk gives a valid accepting path with the same residue and a
+strictly componentwise-smaller count vector (weakly smaller in all
+coordinates and strictly smaller in at least one). Therefore each
+minimal feasible vector within its residue has an accepting path of at
+most S-1 edges. This is an explicit finite search bound, not a
+complexity claim of practical efficiency.
+
+Algorithm: at every augmented state maintain nondominated reachable
+count vectors. Start with zero at the all-zero state; propagate
+single-edge increments, reject a vector dominated by a stored vector,
+and remove stored vectors dominated by the new vector. Equal counts also
+reject. Dominance is preserved under appending the same suffix. Each
+accepted label is reachable; if removed it has a reachable replacement
+no larger. Termination follows from the finite state set and
+Dickson\textquotesingle s lemma: an infinite sequence of accepted
+vectors at one state would contain an earlier vector no larger than a
+later one; the earlier vector is still stored or has a replacement no
+larger, contradicting acceptance. At closure every reachable label is
+dominated by a stored label by induction on path length. Thus the labels
+at zero profile are exactly the minimal feasible vectors in their
+respective residue classes. Feasibility of any count vector is
+equivalent to dominating one such label in its residue, by the slab
+construction.
+
+\section{Exact generating function and period/onset
+theorem}\label{exact-generating-function-and-periodonset-theorem}
+
+For each residue take the finite union of orthants b+diag(d)N\^{}k over
+minimal labels b. Inclusion-exclusion gives an integer polynomial
+numerator N(x) over D(x)=prod\_j(1-x\^{}(w\_j)), since intersections
+start at coordinatewise maxima. Such maxima have integer width: the
+vectors have the same residues as a feasible vector and differ by slab
+increments. Sum disjoint residues. Consequently the eventual minimum
+quasiperiod divides lcm\{j\textless=k : j does not divide h\}, with
+empty lcm 1. This is a sharper upper bound than lcm(1,...,k) where it
+differs. The eventual degree is k-1: upper bound by the denominator and
+lower bound by the all-zero residue orthant; along multiples of
+lcm(w\_j), distributing width among k nonnegative multiples gives order
+n\^{}(k-1) solutions (also k=1).
+
+Reduce N/D to coprime P/Q over Q{[}x{]}. Every pole is a root of unity.
+The minimum eventual quasiperiod equals the LCM of the orders of those
+roots: partial fractions give the upper bound, while any eventual
+quasipolynomial of period t has generating-function poles only at t-th
+roots of unity. Euclidean division P/Q=U+R/Q gives the earliest onset
+n0=0 if U=0, else deg(U)+1. Indeed the proper part has quasipolynomial
+coefficients for all n\textgreater=0 by partial fractions, and any
+eventual quasipolynomial agreeing with it on a tail must agree for all
+n\textgreater=0 (use a common period and polynomial identity on each
+residue). The last nonzero coefficient of U prevents any earlier onset.
+No interpolation or guessed denominator is used.
+
+For k=2, a snake Hamilton path of the h×n grid allows any number of
+dominoes from zero through floor(h*n/2), using monomers for the
+remaining cells. Thus f(h,2;n)=floor(h*n/2)+1; period 1 for even h and 2
+for odd h; onset zero. This elementary result is a baseline, not
+asserted novel.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{2. Prime-power period theorem (arbitrary
+height)}\label{prime-power-period-theorem-arbitrary-height}
+
+Let h,k be positive integers and define d\_j=h/j when j divides h, h
+otherwise, and w\_j=j*d\_j/h. Let D=product (1-x\^{}w\_j) and N the
+integer polynomial numerator supplied by the residue-orthant
+inclusion-exclusion construction. Then N(1)=product(d\_j)/h. For every
+prime p not dividing h, v\_p(T(h,k))=floor(log\_p k), where T is the
+minimum eventual quasiperiod. More strongly, no prime-power cyclotomic
+factor Phi\_(p\^{}a), a\textgreater=1, with p not dividing h divides N.
+
+Proof. A residue vector r in product Z/d\_j Z can be realized by a
+tiling only if sum j*r\_j=0 modulo h, since j*d\_j is divisible by h.
+Conversely put r\_j bars of each length j\textgreater=2 horizontally in
+a single row of a sufficiently wide rectangle, and fill every remaining
+cell with monomers. Their count is h*n-sum\_(j\textgreater=2) j*r\_j,
+which is congruent to r\_1 modulo h=d\_1. Hence precisely the
+area-compatible residues are nonempty. For each choice of r\_2,...,r\_k
+there is a unique r\_1 modulo h satisfying this condition. There are
+product(d\_j)/h such residues. For each residue, the finite union of
+nonempty orthants in the orthant construction in §1 contributes 1 to
+N(1): all nonempty intersections of those orthants are nonempty, and
+their inclusion-exclusion signs sum to 1. Thus N(1) has the claimed
+value; its prime factors all divide h. Since Phi\_(p\^{}a)(1)=p,
+divisibility of N by that monic integer polynomial would imply p divides
+N(1), a contradiction. For p\^{}a\textless=k and p not dividing h, the
+length j=p\^{}a does not divide h, so w\_j=j, and D contains
+Phi\_(p\^{}a). This pole survives reduction. The period upper bound in
+§1 excludes any larger p-power. For p\textgreater k that upper bound
+gives exponent zero. QED.
+
+Corollary: if gcd(h,lcm(1,...,k))=1, then T(h,k)=lcm(1,...,k). In
+general the part of T supported on primes not dividing h is exactly the
+corresponding part of lcm(1,...,k). Primes dividing h are not covered.
+The parent conjecture remains unresolved.
+
+Additional elementary consequence: since w\_1=1, no nontrivial root of
+unity has pole order k. The leading coefficient of the eventual
+quasipolynomial is N(1)/((k-1)! product(w\_j))=h\^{}(k-1)/(k!(k-1)!).
+This is a corollary of the finite-basis formula, not claimed novel. For
+k=1 the same statement gives 1.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{3. Height-two coordinate caps and
+sharpness}\label{height-two-coordinate-caps-and-sharpness}
+
+For k\textgreater=3 let c=(c\_1,...,c\_k) be counts of rotatable bars
+1-by-j which tile a 2-by-n rectangle. The residue class is modulo d\_2=1
+and d\_j=2 for j!=2. A minimal vector is a feasible c minimal under
+componentwise order within its residue. Then
+
+* c\_2 \textless= floor(k/2); * c\_j \textless= k for j!=2,k; * c\_k
+\textless= k-1.
+
+Proof. A minimal vector cannot admit a tiling with a vertical domino:
+deleting its column gives a smaller feasible vector in the same residue.
+Hence it admits a tiling entirely by horizontal bars (a monomer may be
+regarded as horizontal). For j!=2, if both rows contain length-j bars,
+deleting one from each yields a smaller feasible vector. Otherwise all
+c\_j copies belong to one row. Let K be the maximum allowed length other
+than j (K=k for j\textless k, K=k-1 for j=k). Suppose
+c\_j\textgreater=K+1. The opposite row has equal width, at least j(K+1),
+and each of its bars has length at most K. In particular it has at least
+j bars. Take any j bars from it, order them, and consider the j+1 prefix
+sums modulo j. Two coincide, yielding a nonempty submultiset of total
+length q*j with 1\textless=q\textless=K. Exchange this submultiset for q
+of the j-bars from the original row; both row sums stay unchanged. There
+is still at least one j-bar in the original row and there is at least
+one in the other. Delete one from each, a contradiction. This proves
+both non-domino caps.
+
+For the domino cap, the total area S of non-domino bars is even.
+Greedily distribute these bars to the shorter row in any order. The
+absolute imbalance after each step is at most k, by
+\textbar d-j\textbar\textless=k for 0\textless=d,j\textless=k. The final
+imbalance is even, so at most 2 floor(k/2). At most floor(k/2)
+horizontal dominoes suffice to equalize the rows; all remaining dominoes
+can be placed vertically. Therefore if c\_2\textgreater floor(k/2),
+removing one domino leaves a feasible vector with the same residue,
+contradicting minimality. QED.
+
+Sharpness. For any coprime distinct a,b in {[}1,k{]} excluding 2, the
+vector c\_a=b,c\_b=a, all others zero, is minimal in its residue. It is
+feasible by placing all a-bars in one row and b-bars in the other. Any
+smaller vector of the same residue has at least one odd count
+(coprimality), and a feasible horizontal partition satisfies
+a*e\_a+b*e\_b=0 where e\_j is the signed row-count difference. Thus the
+differences cannot both vanish; \textbar e\_a\textbar\textgreater=b and
+\textbar e\_b\textbar\textgreater=a, forcing the original counts. In
+particular for k\textgreater=4 the pair (k-1,k) simultaneously attains
+c\_k=k-1 and c\_(k-1)=k. For k\textgreater=4 and j\textless k, j!=2, the
+cap c\_j=k is attained precisely when gcd(j,k)=1, by the preceding
+construction and Lemma 1 in §5; for gcd(j,k)\textgreater1 it is only an
+upper bound. For k=3 the pair (1,3) attains c\_1=3 but not the upper
+bound c\_3=2. No sharpness claim is made for that latter bound. The
+domino cap is attained for k\textgreater=4 by one bar of length 2f,
+f=floor(k/2), and f dominoes. Place the long bar in one row and f
+horizontal dominoes in the other. In a smaller vector in the same
+residue the count of the long bar remains one (odd), all other
+non-domino counts remain zero, and only the domino count can decrease.
+The long bar must be horizontal, and vertical dominoes contribute
+equally to both rows. The width imbalance 2f therefore requires at least
+f horizontal dominoes, ruling out any smaller vector. For k=3, one
+monomer and one length-three bar with one domino is feasible (3 versus
+1+2). Their odd counts cannot decrease in the same residue, and with no
+domino the two odd bars cannot balance (their smallest possible absolute
+row-width difference is 2). Hence this vector is minimal and attains the
+domino cap.
+
+Consequences: for k\textgreater=3 every minimal vector has at most
+(k-1)*k-1+floor(k/2) bars (sum of coordinate caps). This is a quadratic
+bound, replacing the general exponential state-path upper bound in the
+height-two case. It is an upper bound, not a sharp total-size formula.
+If U=floor(sum\_j j*cap\_j/2), then deg N\textless=U, because the
+inclusion-exclusion formula joins minimal vectors by coordinatewise
+maxima within a residue. Consequently
+n0\textless=max(0,U-(k(k+1)/2-1)+1), using the parent formula for onset.
+This cubic upper bound is not the conjectured quadratic exact onset. The
+k=2 baseline is elementary and is not part of the new cap theorem.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{3a. Exact height-two basis and numerator
+algorithm}\label{a.-exact-height-two-basis-and-numerator-algorithm}
+
+For minimal vectors all bars may be horizontal. A balanced allocation to
+two rows can be scanned by repeatedly placing a next bar from the row
+currently having smaller occupied width (choose either nonempty row at a
+tie). Such a row cannot have exhausted its bars while the other is
+unfinished, because the prescribed final widths coincide. Therefore it
+is represented by a path on the absolute imbalance d in {[}0,k{]} with
+transitions d -\textgreater{} \textbar d-j\textbar, starting and ending
+at zero. Conversely each path ending at zero gives a balanced horizontal
+allocation. Record the count residues as parity bits except j=2. Use
+componentwise dominance at each (d,residue), with the proved caps. Any
+minimal terminal vector has a path within the caps. Replacing a
+dominated prefix by a smaller prefix with the same state preserves its
+suffix, including the caps and residue. Thus the terminal antichains are
+complete. Feasible vectors in each residue are exactly the upward
+closures, by horizontal pairs and vertical domino slab extensions. The
+code uses guarded packed digits for coordinate comparisons; digits never
+exceed caps, and subtraction of the lower digits cannot borrow across
+the guard. For k=2 the algorithm also gives the elementary answer, but
+only k\textgreater=4 was executed in this edition.
+
+Numerator acceleration. Normalize each residue to coordinates
+t\_j=(c\_j-r\_j)/d\_j, with weight w\_2=1, w\_j=j otherwise. For a union
+of upper orthants, choose a coordinate with threshold levels
+a\_1\textless...\textless a\_s. For values of that coordinate between
+a\_i and a\_(i+1)-1, the projected union consists of the projected bases
+whose threshold is \textless=a\_i; for the last interval there is no
+upper endpoint. With common denominator prod(1-x\^{}w), the slice
+contributes (x\^{}(w*a\_i)-x\^{}(w*a\_(i+1))) times the projected
+numerator (last slice just x\^{}(w*a\_s)). Recursing on dimension,
+removing dominated projections, and caching identical subproblems
+computes exactly the same union series as inclusion-exclusion. No
+guessed cutoff or interpolation is used.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{3b. Independent feasibility
+oracle}\label{b.-independent-feasibility-oracle}
+
+For a multiplicity vector c in a 2-by-n rectangle with k\textgreater=2,
+all bars except dominoes are horizontal (monomers have no orientation).
+Let S=sum\_(j!=2) j*c\_j, even by total area. A tiling exists iff the
+multiset of non-domino bars has a submultiset of sum t with
+\textbar t-S/2\textbar\textless=c\_2. Necessity: partition non-domino
+bars by row. Vertical dominoes occupy equal width in both rows, so the
+difference in the non-domino row sums must be compensated by at least
+\textbar2t-S\textbar/2 horizontal dominoes. Sufficiency: give
+\textbar t-S/2\textbar{} horizontal dominoes to the shorter row, making
+the two occupied widths equal, and place all other dominoes vertically.
+The resulting width is n. Bitset subset-sum computes the condition
+without the profile graph or any geometric search.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{4. Primitive decomposition and signed-target
+characterization}\label{primitive-decomposition-and-signed-target-characterization}
+
+In any horizontal allocation of a minimal vector, the two rows A,B have
+equal sum and disjoint length supports: a length in both can be removed
+once from each preserving feasibility and residue (also for dominoes).
+Recursively split off equal nonempty proper submultisets from the two
+rows to obtain irreducible pairs (A\_i,B\_i); the empty vector has no
+components. Their length supports are mutually disjoint. Otherwise swap
+the two sides of one of two components sharing a length (if necessary)
+and delete one occurrence of the shared length from each global row,
+contradicting minimality. Each nonempty component must contain some odd
+non-domino multiplicity: if its residue is zero, delete that entire
+balanced component, preserving global residue and feasibility. Hence the
+number of components is at most min(number of odd non-domino
+coordinates, floor(k/2)). The decomposition need not be unique; no
+assertion that all minimal vectors are primitive is made.
+
+Apply Sahs, Sissokho, Torf, A zero-sum theorem over Z, Integers 13
+(2013), A70, Theorem 1 (\url{https://arxiv.org/abs/1212.2690}): for each
+irreducible pair, \textbar A\_i\textbar\textless=max B\_i and
+\textbar B\_i\textbar\textless=max A\_i. Thus its width is at most max
+A\_i * max B\_i. These maxima are distinct and all maxima across
+components are distinct. For q components, sum of widths is at most
+sum\_\{s=0\}\^{}\{q-1\}(k-2s)(k-2s-1), by sorting the distinct maxima
+and pairing adjacent largest values (the exchange inequality
+ab+cd\textgreater=ac+bd and \textgreater=ad+bc for
+a\textgreater=b\textgreater=c\textgreater=d\textgreater=0). In
+particular, a residue with exactly one odd coordinate has one component
+and width \textless=k(k-1). Equality requires max values k and k-1 and
+equality in both row-length bounds, so the unique vector attaining
+equality (across all one-odd residues) consists of k copies of k-1 and
+k-1 copies of k. It is minimal by the coprime-pair lemma in §3, and
+belongs to the residue r* with just the largest even length odd. This is
+a sharp bound on basis width, NOT on the weighted degrees of joins or
+the numerator.
+
+\section{Lemma 2. Exact normalized signed-target
+characterization}\label{lemma-2.-exact-normalized-signed-target-characterization}
+
+Define T(r)=\{\textbar sum\_j eps\_j*j*r\_j\textbar/2 : eps\_j in
+\{-1,1\}\}. A vector c=r+d*t is feasible iff for some a in T(r) there
+are integers u\_j with \textbar u\_j\textbar\textless=t\_j and sum\_j
+w\_j*u\_j=a. Indeed each non-domino odd leftover can be assigned to
+either row. Each of the t\_j pairs has normalized signed imbalance
+-j,0,+j by putting both bars on one row or splitting them. Each domino
+has normalized contribution -1,0,+1 by placing it horizontally on either
+row or vertically. Conversely any allocation has a signed imbalance of
+this form (choose the leftover sign to match the odd difference,
+remaining even signed difference is achievable by the pairs); vertical
+domino columns can be removed and reattached. A zero net imbalance
+yields equal horizontal row lengths; add the vertical columns. This
+proves equivalence for all feasible vectors, not only minima.
+
+For each a, the upward closure of vectors realizing a has minimal bases
+generated by paths starting at imbalance a and terminating at 0, with
+steps b -\textgreater{} \textbar b-w\_j\textbar{} consuming one unit of
+coordinate j. Any signed representation can be ordered by choosing a
+remaining term of sign opposite the current signed deficit until 0 is
+reached; a minimal representation uses every available unit, otherwise
+discard unused units. Conversely each path encodes signed choices
+balancing the initial deficit. A minimal path cannot repeat an absolute
+imbalance, since the intervening steps can be deleted with deterministic
+transitions preserving the suffix, reducing its count vector. Stop at
+first zero. Every positive state lies in {[}1,max(a,k-1){]}: if
+b\textgreater=k the next state is \textless=b-1, otherwise
+\textless=k-1. Hence every minimal normalized basis vector for residue r
+satisfies sum t\_j \textless= max(k-1, sum j*r\_j/2), by choosing a
+witness target and observing that any residue-minimal vector is also
+minimal for that target. The exact residue antichain is the
+componentwise minimum of the union of the target antichains. Dominance
+at the same imbalance is sound because future transitions depend only on
+that imbalance, and a dominated prefix may be replaced by a smaller one.
+This algorithm differs from the parent\textquotesingle s search through
+individual bars plus parity masks, but is not an externally independent
+audit.
+
+For a one-odd residue a=e/2\textless=k/2, so sum t\_j\textless=k-1.
+Equivalently the original number of bars \textless=2k-1 (dominoes
+contribute only one each). Both bounds are sharp at r* via the coprime
+pair above. This linear bound replaces the earlier quadratic total-count
+bound on this restricted class. It does not imply a linear bound for
+arbitrary residues.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{5. Saturated coordinates and numerator
+decomposition}\label{saturated-coordinates-and-numerator-decomposition}
+
+For k\textgreater=4, count multiplicity vectors of bars of dimensions
+1-by-j, j=1,...,k, tiling height two with rotations. Use d\_2=1, d\_j=2
+for j!=2; fixed residues r\_j=c\_j mod d\_j. Set w\_j=j*d\_j/2, so
+w\_2=1 and w\_j=j otherwise. The multivariate numerator M(z) is the sum
+of the residue numerators, with common denominator
+prod\_j(1-z\_j\^{}d\_j), using actual counts as exponents. Its
+specialization N(x) uses z\_j=x\^{}(j/2); all contributing monomials
+have even total area. The existing cap on minimal feasible vectors is
+C\_2=floor(k/2), C\_k=k-1, C\_j=k otherwise. The same caps apply to the
+support of M, by coordinatewise joins of minimal vectors in the orthant
+inclusion-exclusion formula. A minimal vector cannot have a vertical
+domino in a feasible tiling; all its bars may be allocated horizontally.
+A non-domino length cannot appear in both rows of such a vector because
+a pair could be removed. A coefficient of M is the mixed backward
+difference of the feasibility indicator at c, with step d\_j in
+coordinate j and the convention that a negative count is infeasible.
+Equivalently sum over subsets of coordinates with c\_j\textgreater=d\_j,
+with sign (-1)\^{}subset size. These definitions and earlier results are
+given in §§1--4.
+
+\section{Lemma 1 --- classification of saturated minimal
+vectors}\label{lemma-1-classification-of-saturated-minimal-vectors}
+
+Call a non-domino coordinate saturated if c\_i=C\_i, i!=2. For each
+i\textless k, i!=2, the only possible minimal vector with c\_i=k is B\_i
+consisting of k bars of length i and i bars of length k, and it is
+minimal exactly if gcd(i,k)=1. The only minimal vector with c\_k=k-1 is
+B\_(k-1).
+
+Proof. More uniformly take pivot length i, with K=k if i\textless k, and
+K=k-1 if i=k. In a minimal vector with c\_i=K, all i-bars belong to one
+row A. Row B has equal width at least iK and all its bars have lengths
+\textless=K, so it has at least i bars. If B contains any length less
+than K, choose i bars including that one. Their total length is
+\textless iK. Among the i+1 prefix sums modulo i, a repeated residue
+gives a nonempty submultiset of length qi with 1\textless=q\textless K.
+Exchange it for q of the i-bars in A. Both rows still have equal width,
+with at least one i-bar in each. Delete an i-bar from each, preserving
+the residue, contradicting minimality. Therefore B consists entirely of
+K-bars. If gcd(i,K)\textgreater1, exchange K/g copies of i for i/g
+copies of K, where g=gcd(i,K), and delete one i-bar per row, again a
+contradiction. Thus gcd(i,K)=1. If A contains K, a pair of K-bars can be
+removed, since K\textgreater=3. If A contains any other length l
+different from i,K, necessarily l\textless K. Select q in {[}1,K-1{]}
+with qi+l divisible by K. The sum qi+l is \textless iK+K, hence
+\textless=iK because it is a multiple of K. Exchange these q i-bars and
+the one l-bar for the corresponding number of K-bars from B (which
+contains at least i K-bars), then remove one i-bar from each row.
+Contradiction. A therefore consists exactly of K i-bars and B exactly of
+i K-bars. Conversely a coprime pair of this form is minimal: a feasible
+smaller same-residue vector must be horizontal, and signed row
+differences satisfy iu+Kv=0. At least one count is odd since gcd=1.
+Therefore the differences are not both zero and
+\textbar u\textbar\textgreater=K, \textbar v\textbar\textgreater=i,
+forcing the full vector. QED.
+
+\section{Theorem 2 --- complete saturated-face
+formula}\label{theorem-2-complete-saturated-face-formula}
+
+For each i in {[}1,k-1{]}, i!=2, gcd(i,k)=1, all terms of M with c\_i=k
+are exactly
+
+\[z_i^k z_k^i \prod_{j\ne i,k}(1-z_j^{d_j}).\]
+
+All terms with c\_k=k-1 are precisely the face i=k-1 above. The
+displayed faces are disjoint (the latter is not counted again).
+
+Proof. A nonzero numerator coefficient is a join of minimal vectors in
+its residue. If c\_i=k, some joined minimal vector saturates i, so by
+Lemma 1 it must be B\_i; c\textgreater=B\_i and c has its residue. Thus
+c\_k=i+2s (s\textgreater=0), and each other c\_j is a nonnegative
+multiple of d\_j. The i-coordinate of every corner of the mixed
+difference is k or k-2. The k-coordinate is at least i-2 (if i=1 and s=0
+it remains 1 and has no backward difference). Call one d\_j increment in
+another coordinate a slab, with width w\_j. Slabs not used for balancing
+can be appended as horizontal pairs or vertical domino columns.
+
+We first determine feasibility of all such corners. If the k-count is
+\textgreater=i and the i-count is k, B\_i tiles and all remaining slabs
+can be appended. If the k-count is \textgreater=i and the i-count is
+k-2, feasibility holds precisely when some other slab is present. With
+no other slab, coprimality and the odd count force at least k copies of
+length i in any horizontal tiling. With another slab of width w in
+{[}1,k-1{]}, choose q in {[}1,k-1{]} so that iq+w is divisible by k; put
+p=(iq+w)/k. We have 1\textless=p\textless=i since iq+w\textless k(i+1).
+The signed differences v=k-2q for length i and u=-i+2p for length k have
+the required parities, \textbar v\textbar\textless=k-2,
+\textbar u\textbar\textless=i, and iv+ku=2w. Allocate a pair of length j
+(w=j), or one horizontal domino (w=1), on the shorter row. The rest of
+the slabs can be appended.
+
+If the k-count is i-2 (only possible for i\textgreater=3 here), the
+corner is feasible precisely when at least one other slab has width not
+divisible by i, independently of whether the i-count is k or k-2. For
+such a slab the preceding construction has p\textless i: p=i would imply
+w=i(k-q), impossible. Thus \textbar u\textbar\textless=i-2 and the
+construction still works, with a possible additional pair of i-bars
+appended. Conversely if all other present slabs have widths divisible by
+i, no domino is present (its width is 1). All bars except the k-bars
+have lengths divisible by i. The signed k-bar difference must be a
+multiple of i and has magnitude \textless=i-2, so is zero. If i is odd,
+its k-bar count i-2 is odd, contradiction. If i is even, k is odd and
+the total of all non-k lengths divided by i is odd (the i-bar count is
+odd, all other counts are even); equal row sums after balancing the
+k-bars are impossible. This proves the corner characterization.
+
+If s\textgreater=1 then both possible k-counts are \textgreater=i, and
+the corner feasibility is independent of the backward difference in k.
+All terms cancel in pairs. Hence a nonzero coefficient has c\_k=i. If
+another c\_j\textgreater=2d\_j, that slab type is present at every
+corner regardless of deleting one slab there. The corner
+characterization depends only on presence of slabs and on the two pivot
+counts, not on the number beyond one. Thus its backward difference
+cancels. Hence each other c\_j is 0 or d\_j. Finally for such c, take
+the backward difference in i first: for k-count i it is 1 exactly if all
+other slabs have been deleted, and for k-count i-2 it is zero
+independently of those deletions. The resulting coefficient is
+(-1)\^{}s\textquotesingle{} where s\textquotesingle{} is the number of
+present other slab types; for i=1 there is no lower k corner and the
+result is identical. This proves the product formula. Lemma 1 shows that
+any term saturating the k-coordinate must contain B\_(k-1), and
+consequently saturates k-1 as well. The disjointness follows from the
+explicit forms, since all other non-pivot counts are
+\textless=2\textless k. QED.
+
+\section{Corollary 3 --- exact saturated contribution and a reduced
+residual
+problem}\label{corollary-3-exact-saturated-contribution-and-a-reduced-residual-problem}
+
+Write S\_k(x)=sum over 1\textless=i\textless k, i!=2, gcd(i,k)=1 of
+x\^{}(ki) prod\_\{j!=i,k\}(1-x\^{}w\_j). The exact decomposition is
+N\_k=S\_k+R\_k, where R\_k is the specialization of the terms not
+saturating any non-domino coordinate. The degree of each summand of S\_k
+is ki+deg D\_k-i-k, strictly increasing with i; i=k-1 uniquely maximizes
+it. Therefore deg S\_k=(3k\^{}2-5k)/2 and its leading coefficient is
+(-1)\^{}k. This is an exact result for the saturated contribution only.
+For R\_k every non-domino coordinate is at most C\_j-1, and the domino
+cap is unchanged. Hence
+
+\[\deg R_k\le U'_k=\left\lfloor\frac{k^3-7k+4+4\lfloor k/2\rfloor}{4}\right\rfloor.\]
+
+This follows by summing j(C\_j-1)/2 over non-domino lengths and adding
+C\_2. It improves the parent cubic bound, but remains cubic. The overall
+numerator degree is at most max(deg S\_k,U\textquotesingle\_k). In
+particular, the conjecture follows if deg R\_k \textless{} deg S\_k, but
+that inequality is OPEN. No global quadratic bound or absence of
+cancellation against R\_k is asserted. The finite observed stronger
+relation deg R\_k=deg S\_k-(k-1) for k=4..9 is not a theorem (here
+degree refers to maximum weighted multivariate support; specialized
+cancellations could lower it).
+
+\textbf{Corollary (a saturated coefficient).} In the face i=k-1 of §5,
+choose every nonpivot slab once. The resulting actual exponent vector
+has c\_j=d\_j for j\textless=k-2, c\_(k-1)=k and c\_k=k-1. Its
+multivariate coefficient is (-1)\^{}(k-2)=(-1)\^{}k and width
+(3k\^{}2-5k)/2. It belongs to the residue with only the largest even
+length odd. This is a single multivariate coefficient, not a proof of
+the full univariate leading coefficient.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{6. Global linear size bound on minimal
+bases}\label{global-linear-size-bound-on-minimal-bases}
+
+Height two; k\textgreater=4; rotatable 1-by-j bars. d\_2=1, d\_j=2
+otherwise, r\_2=0, r\_j in \{0,1\} otherwise, c=r+d*t, w\_2=1, w\_j=j
+otherwise. Minimal means feasible and minimal under coordinatewise
+comparison within its residue. Then
+
+\[\begin{aligned}
+\sum_j t_j&\le 2k-3,\\
+\sum_j c_j&\le 5k-7,\\
+\operatorname{width}(c)&\le k(2k-3)+\left\lfloor\frac{k(k+1)-4}{4}\right\rfloor.
+\end{aligned}\]
+
+Proof. Use a horizontal equal-width allocation of a minimal vector, as
+in the coordinate-cap proof in §3: a vertical domino in any witness
+could be removed, and any non-domino length occurring in both rows could
+be removed once from each. A domino also cannot occur in both rows of a
+minimal allocation (delete one domino from either row if vertical; if
+horizontal in both rows delete one from each). Thus each length has all
+its occurrences on a single side. Give the sides signs + and -. Pair the
+non-domino bars of each length except the odd leftover, if present. A
+pair contributes one signed slab of magnitude j to the half-imbalance;
+each horizontal domino contributes a signed slab of magnitude 1. Let V
+be the sum of signed slabs and L the sum of signed (unhalved) odd
+leftover lengths. The equal-width allocation implies 2V+L=0. If no slabs
+are present the desired bound is immediate. If V=0 and slabs are
+present, remove all slabs and retain the odd leftovers in their original
+rows. This produces a smaller same-residue feasible vector, impossible.
+By interchanging the two rows assume V\textgreater0.
+
+The negative odd leftovers have total absolute length at least 2V.
+Choose some of these, stopping at the first time their total B reaches
+V. Let Q be the maximum magnitude of a negative term among the signed
+slabs and the chosen negative leftover lengths, and P the maximum
+positive signed slab. Both signs occur in this combined sequence. Its
+sum V-B belongs to {[}1-Q,0{]}. Order this sequence greedily, choosing a
+positive term at a nonpositive current prefix sum and a negative term at
+a positive current prefix sum whenever possible. If one sign is
+exhausted, append the rest; the prefix sums then move monotonically
+toward V-B. Every prefix sum is an integer in {[}1-Q,P{]}. This holds by
+induction while both signs remain, and by the bounded final sum in the
+monotone tail. Include the initial sum zero.
+
+No two prefix sums can coincide. Otherwise the intervening nonempty
+block sums to zero; it contains at least one slab because all chosen
+leftover terms are negative. Remove all the slabs in that block from
+their original rows, and flip the sides of the odd leftovers in that
+block. Each removed signed slab and each flipped signed odd leftover of
+length j changes the full signed imbalance by minus twice its signed
+value in the combined sequence. Hence the full imbalance remains zero.
+The resulting vector is strictly smaller in the same residue, a
+contradiction. Thus the number of terms, plus one, is at most P+Q. At
+most one of P,Q can equal k, since length k cannot occur on both sides.
+Hence P+Q\textless=2k-1. At least one negative leftover was chosen, so
+the number of slabs is at most 2k-3. The actual count bound follows from
+sum c\_j \textless= 2 sum t\_j + sum r\_j \textless= 2(2k-3)+k-1. The
+width bound follows from w\_j\textless=k and the residue area sum
+\textless= k(k+1)/2-2. QED.
+
+The theorem improves the earlier quadratic bound on the total number of
+bars to a linear one, uniformly over all residues. It improves the
+previous general upper bound on individual basis width to a quadratic
+bound. The observed stronger bound sum t\_j\textless=k-1 is verified on
+the enumerated bases but not proved generally. This theorem does NOT
+bound the weighted degree of arbitrary joins of bases, nor the global
+numerator degree. No new proof of the conjectured onset follows.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{7. Unit-coordinate
+compression}\label{unit-coordinate-compression}
+
+Use the height-two, rotatable 1-by-j bar model, k\textgreater=4, of the
+parent. Within a compatible residue r, c=r+d*t, d\_2=1 and d\_j=2
+otherwise. The residue has r\_2=0. The signed-target lemma in §4 says
+feasibility is equivalent to representing some target \textbar sum
+eps\_j j r\_j\textbar/2 by sum w\_j u\_j with
+\textbar u\_j\textbar\textless=t\_j, where w\_1=w\_2=1 and w\_j=j
+otherwise. Thus feasibility depends on the first two coordinates only
+via s=t\_1+t\_2, because the sum of integer intervals
+{[}-t\_1,t\_1{]}+{[}-t\_2,t\_2{]} is exactly {[}-s,s{]}. This proves the
+reduced dimension model. For each fixed t\_3,...,t\_k, feasible s form a
+ray s\textgreater=a with an integer threshold a. In fact
+a\textless=floor(k/2): assign signs to all bars other than the unit
+slabs (including a possible r\_1=1 bar) greedily against current
+imbalance. Every absolute imbalance stays \textless=k. Total area is
+even, so the final absolute imbalance is even and \textless=2
+floor(k/2). The unit slabs can repair it (each has signed full imbalance
+-2,0,2). Thus s\textgreater=floor(k/2) always suffices in a compatible
+residue. The proof includes empty multiset and zero threshold. All
+reduced minimal bases have s\textless=floor(k/2). Each reduced minimum
+(s,t\_3,...,t\_k) lifts to exactly s+1 original normalized minima
+(u,s-u,t\_3,...,t\_k), u=0,...,s. Conversely all original minima arise
+this way, since any dominated reduced vector can be lifted to a
+componentwise smaller original vector.
+
+At fixed other exponents, the numerator of the ray in two separate
+normalized variables u,v is
+
+\[(1-u)(1-v)\sum_{i+j\ge a}u^i v^j=\sum_{i=0}^a u^i v^{a-i}-uv\sum_{i=0}^{a-1}u^i v^{a-1-i}.\]
+
+This follows by direct coefficient differencing (second sum empty at
+a=0). On specializing u=v=x it becomes U\_a(x)=x\^{}a{[}(a+1)-a x{]}.
+Consequently, slicing the merged antichain on successive thresholds
+a\textless b uses U\_a-U\_b instead of x\^{}a-x\^{}b, and the final
+unbounded interval uses U\_a. The denominator for the merged count is
+still (1-x)\^{}2, because s has multiplicity s+1. This is an exact
+formula, not interpolation. It eliminates one variable and avoids
+independent enumeration of its splits. The ordinary unit-coordinate sum
+in every nonzero multivariate numerator term is at most floor(k/2)+1:
+first multiply the fixed-other-coordinate series by (1-u)(1-v), then
+multiply by denominators for other coordinates, which cannot increase
+unit degree. In actual bar counts, c\_1/2+c\_2 \textless=
+floor(k/2)+1+r\_1/2. For nonsaturated residual terms (§5) the remaining
+coordinates have c\_j\textless=k-1 for 3\textless=j\textless k and
+c\_k\textless=k-2. Therefore
+
+\[\deg R_k\le\min\left(U'_k,\left\lfloor\left\lfloor\frac{k}{2}\right\rfloor+\frac32+\frac{k-1}{2}\sum_{j=3}^{k-1}j+\frac{k(k-2)}2\right\rfloor\right).\]
+
+Here U\textquotesingle\_k is the existing cubic bound in §5. This is
+still cubic, not the desired global quadratic upper bound. It is a
+consequence of the signed-target model and ordinary generating-function
+algebra; no novelty claim for the method.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{8. Infinite counterexample family to bounded-radius local
+witnesses}\label{infinite-counterexample-family-to-bounded-radius-local-witnesses}
+
+For any integers q,m\textgreater=2 and k\textgreater=(2m+1)q, set odd
+residues at lengths L=(2m-1)q and R=(2m+1)q, zero elsewhere. Consider
+the coordinate face t\_j=0 except j=2 and j=W=2q, with t\_2=a and
+t\_W=b. All four lengths 2,W,L,R are distinct. The odd leftovers are one
+L and one R bar. The compatible signed target set is \{q,2mq\}. In the
+normalized model a domino contributes a unit in \{-1,0,1\}; each W slab
+contributes \{-W,0,W\}. Thus feasibility is equivalent to the existence
+of integer u,v, \textbar u\textbar\textless=a,
+\textbar v\textbar\textless=b, with u+2qv equal to q or 2mq (global sign
+may be reversed).
+
+Claim: the feasibility indicator on this face is 1 iff a\textgreater=q
+or b\textgreater=m. Sufficiency uses (u,v)=(q,0) or (0,m). If
+a\textless q, the equation for target q is impossible modulo 2q because
+every representative has absolute value at least q. For target 2mq,
+reduction modulo 2q gives u=0, then v=m, so b\textgreater=m is
+necessary. QED.
+
+Consequently, at t\_2=q,t\_W=m, other t=0, the two-dimensional backward
+mixed difference is 1-1-1+0=-1. No other normalized coordinate can be
+decremented, so this is also the full multivariate numerator coefficient
+in the residue (and in the full numerator, because residues have
+disjoint actual exponent supports). The only dominated minimal vectors
+are (q,0) and (0,m) in these two coordinates; they are global residue
+minima because any dominated vector has all other t-coordinates zero.
+The least L-infinity distance to a dominated minimum is min(q,m). Taking
+q=m=s gives distance s with k=s(2s+1). In particular no constant
+independent of k can bound the nearest dominated basis distance for all
+nonzero terms. In actual count notation the witness is q dominoes, 2m
+copies of length W, and one each of lengths L,R. This theorem rules out
+all fixed-radius variants of the previous attack. It does NOT rule out a
+weight-sensitive global bound on the numerator, and does not refute the
+two main conjectures.
+
+For reference, the face generating function, with width variable x, is
+
+\[\frac{x^{2mq}(x^q+x^{2qm}-x^{q+2qm})}{(1-x)(1-x^{2q})}.\]
+
+This follows directly from the union of the two rays and is a
+restricted-face identity, not the full generating function.
+
+An author-side verification script uses bitset subset-sum with
+explicitly enumerated vertical domino counts. It checks q,m=2..20 (361
+pairs), a=0..q+1 and b=0..m+1 (61,009 grid comparisons, plus 244,036
+mixed-difference evaluation events with overlap). All PASS. It also
+checks an interval-based subset-sum oracle against the explicit vertical
+enumeration. This supports but does not replace the general proof above.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{9. Two-length horizontal-only restriction
+(elementary)}\label{two-length-horizontal-only-restriction-elementary}
+
+Let h\textgreater=2 and 1\textless=a\textless b be integers, with a=1 or
+a\textgreater h, and b\textgreater h. This ensures every nonsingleton
+bar must be horizontal. Set g=gcd(a,b) and L=lcm(a,b)=ab/g. Let f(n)
+count multiplicity vectors using only lengths a,b. Then
+
+\[\sum_{n\ge0} f(n)x^n=\frac{1+(h-1)x^L}{(1-x^a)(1-x^b)}.\]
+
+Its minimum eventual quasiperiod is L, and its minimum onset is
+max(0,L-a-b+1).
+
+Proof. For a fixed row width n, the nonnegative integer solutions of a
+u+b v=n either form an empty set or an arithmetic progression
+parametrized as (u0+(b/g)t,v0-(a/g)t), t=0..M, taking u0 minimal. Every
+choice of h row solutions gives a legal tiling; conversely every legal
+tiling decomposes into such row solutions, because all nonsingleton bars
+are horizontal. Two total multiplicity vectors are distinct exactly when
+their total parameters are distinct. The sum of h copies of the integer
+interval {[}0,M{]} is {[}0,hM{]}. Thus f(n)=hM+1 when solutions exist
+and zero otherwise. Write p(n) for the number of row solutions, with
+p(n)=0 for negative n. Then p(n-L)=max(0,p(n)-1): subtracting b/g a-bars
+is a bijection from row solutions with u\textgreater=b/g onto solutions
+at n-L; precisely one row solution has u\textless b/g when the set is
+nonempty. Hence f(n)=p(n)+(h-1)p(n-L), including when p(n)=0. The usual
+geometric series for p proves the formula. At every root of either
+denominator factor, x\^{}L=1, so the numerator evaluates to h, and no
+pole cancels. This gives period L. Since h\textgreater=2, numerator
+degree L, denominator degree a+b, giving onset as claimed. QED.
+
+Corollary for h=2 and allowed pairs a\textless b\textless=k excluding
+length 2: the largest minimum onset among these two-length restrictions
+is (k-1)(k-2) for k\textgreater=4, attained by the consecutive pair
+a=k-1,b=k. Indeed max(0,L-a-b+1)\textless= (a-1)(b-1)\textless=
+(k-2)(k-1), and the top pair is coprime. This explains the same
+quadratic expression in a restricted subproblem. It DOES NOT give a
+lower or upper bound on the minimum onset of the full model: adding
+other lengths adds rational generating function contributions, which can
+cancel transient coefficients or poles. No claim that the elementary
+pair formula is independently novel; it is a direct consequence of the
+classical two-generator Diophantine progression. At h=1 the formula has
+numerator 1, not degree L, and onset zero; h=1 is excluded from the
+stated onset theorem. The vertical-allowed case is excluded.
+
+\section{10. Computer-assisted exact results and open
+problems}\label{computer-assisted-exact-results-and-open-problems}
+
+The reference archive records exact rational numerators using the
+complete antichain search and orthant slicing, with exact integer
+arithmetic and cyclotomic reduction. These are finite computer-assisted
+results, conditional on the proof and implementation of completeness.
+The independent feasibility oracle checks supplied bases and single-slab
+deletions, which alone cannot prove completeness. The accompanying
+reproduction package contains the reference bases, coefficients and
+\texttt{REPRODUCTION/reproduce.py}; see
+\texttt{EVIDENCE/EXPECTED\_HEIGHT2.tsv}. The v0.34 AI auditor reproduced
+FULL for k=4..20 using the supplied runner, independently generated
+bases for k=4..10, and independently computed numerators for k=4..8
+(direct series checks through k=9). Author-side incremental LCM
+inclusion-exclusion matched all coefficients for k=8..12 using the
+archived bases. The v0.39 AI auditor independently implemented LCM
+inclusion-exclusion and matched the slicing numerators for k=4..13,
+using the supplied bases. No second-algorithm numerator recomputation is
+claimed for k=14..20; no independent basis generation is claimed for
+k=11..20. The v0.38a package completed a FULL reproduction on Windows 10
+(AMD64, Python 3.12.10, SymPy 1.14.0, GCC 13.2.0), including k=4..20 and
+LCM checks for k=8..12. Returned polynomial files and all 17 table rows
+were checked; returned basis hashes matched the reference data after
+CRLF conversion, but the generated Windows basis files themselves were
+not returned. The public reproduction package separates these reference
+data from the historical audit archives. Its release-specific packaging
+is checked separately; the recorded Windows run refers to v0.38a.
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0500}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1600}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0900}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0900}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.2100}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1300}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1200}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+k
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Minimal bases
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Degree N
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Degree D
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Minimum period
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Minimum onset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Degree N-S
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Leading coefficient
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+4 & 11 & 14 & 9 & 12 & 6 & 11 & 1 \\
+5 & 33 & 25 & 14 & 60 & 12 & 21 & -1 \\
+6 & 81 & 39 & 20 & 60 & 20 & 34 & 1 \\
+7 & 214 & 56 & 27 & 420 & 30 & 50 & -1 \\
+8 & 478 & 76 & 35 & 840 & 42 & 69 & 1 \\
+9 & 1051 & 99 & 44 & 2520 & 56 & 91 & -1 \\
+10 & 2198 & 125 & 54 & 2520 & 72 & 116 & 1 \\
+11 & 4779 & 154 & 65 & 27720 & 90 & 144 & -1 \\
+12 & 8770 & 186 & 77 & 27720 & 110 & 175 & 1 \\
+13 & 17964 & 221 & 90 & 360360 & 132 & 209 & -1 \\
+14 & 33365 & 259 & 104 & 360360 & 156 & 246 & 1 \\
+15 & 59932 & 300 & 119 & 360360 & 182 & 286 & -1 \\
+16 & 107514 & 344 & 135 & 720720 & 210 & 329 & 1 \\
+17 & 199769 & 391 & 152 & 12252240 & 240 & 375 & -1 \\
+18 & 338519 & 441 & 170 & 12252240 & 272 & 424 & 1 \\
+19 & 608742 & 494 & 189 & 232792560 & 306 & 476 & -1 \\
+20 & 1020855 & 550 & 209 & 232792560 & 342 & 531 & 1 \\
+\end{longtable}
+\endgroup
+
+For k=4..20 all orders 1..k occur as poles in the reduced denominator
+(finite claim). For k=19,20 the archived direct basis oracle reported
+4,594,011 comparison events; the width 0..20 oracle reported 224,744
+candidates; the horizontal-only pair formula was checked over 854
+triples and 86,254 width events. These counts can overlap and are not
+external audits. Original C++ alternate tie-break runs share the same
+recurrence. The author-side v0.20 computation refuted the radius-one
+conjecture at k=10 (reported 608 of 210,167 nonzero multivariate terms;
+the 608 count was not independently reproduced), and §8 proves no fixed
+radius can work for all k.
+
+\textbf{Open:} (i) for all k\textgreater=4, n0(2,k)=(k-1)(k-2);
+equivalently deg N=(3k²-5k)/2 with the specified denominator; (ii) for
+all h,k, minimum period equals lcm of the j\textless=k that do not
+divide h; (iii) the strict residual-degree bound needed to exclude
+cancellation; (iv) the observed stronger basis size bound sum
+t\_j\textless=k-1 for all residues. Do not use any of these as a
+premise. The k=2 elementary baseline has onset zero.
+
+\section{11. References and priority
+limitations}\label{references-and-priority-limitations}
+
+\begin{itemize}
+\tightlist
+\item
+  Gajdzica, Visser, Zakarczemny, \emph{Rectangle Partitions Generalizing
+  Integer Partitions}, \url{https://doi.org/10.1007/s00026-026-00826-w}.
+  Annals of Combinatorics, published 28 April 2026. Section 5.1 and
+  Table 2 of arXiv:2509.20495v2 give conjectured onset values 6, 12, 20,
+  30, 42 for k=4..8, respectively; all coincide with the present finite
+  exact values. The DOI and five values were checked in the author-side
+  literature follow-up; the delta auditor confirmed the first two values
+  but could not independently confirm the DOI or the remaining three
+  values from its retrieved text.
+\item
+  Mubin Shaikh, \emph{Rationality and Quasipolynomiality of Restricted
+  Rectangle Partitions}, \url{https://arxiv.org/abs/2609.13305}. Height-two
+  rationality and eventual quasipolynomiality are prior art. The present
+  general-height slab construction directly extends that approach.
+\item
+  Marvin Sahs, Papa Sissokho, Jordan Torf, \emph{A Zero-Sum Theorem over
+  Z}, \url{https://arxiv.org/abs/1212.2690}. Irreducible-pair bounds used
+  explicitly in §4; not our result.
+\item
+  Papa Sissokho, \url{https://arxiv.org/abs/1401.0715};
+  \url{https://doi.org/10.4064/aa166-3-4}. Related cardinality bounds.
+\item
+  Scott Schubr, \emph{The sharp discrepancy for restricted rectangle
+  partitions},
+  \url{https://research.luminaryoddities.org/all-research?edition=1&paper=the-sharp-discrepancy-for-restricted-rectangle-partitions}
+  (reported 2026-12-01); full text not reviewed by the author-side
+  process.
+\item
+  General finite antichain, Parikh image, monomial-ideal Hilbert
+  numerator, LCM inclusion-exclusion and root-of-unity pole techniques
+  are standard and not asserted novel. The literature review is not
+  exhaustive.
+\end{itemize}
+
+\textbf{NOVELTY INCONCLUSIVE / REFERENCES PARTIAL / NOT HUMAN PEER
+REVIEWED.} The DOI and five Table 2 onset values were checked by the
+author-side process, with the independent confirmation limits stated
+above. The Schubr full text remains unreviewed in the available audit
+record; a direct retrieval attempt during final packaging also failed.
+Novelty and priority are not established.
+
+\end{document}
